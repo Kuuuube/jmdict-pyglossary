@@ -12,7 +12,7 @@ function refresh_source () {
     NOW=$(date '+%s')
     YESTERDAY=$((NOW - 86400)) # 86,400 seconds in 24 hours
     if [ ! -f "data/$1" ]; then
-        wget -nc "ftp.edrdg.org/pub/Nihongo/$1.gz"
+        wget -nc "https://www.edrdg.org/pub/Nihongo/$1.gz"
         gunzip -c "$1.gz" > "data/$1"
     elif [[ $YESTERDAY -gt $(date -r "data/$1" '+%s') ]]; then
         rsync "ftp.edrdg.org::nihongo/$1" "data/$1"
